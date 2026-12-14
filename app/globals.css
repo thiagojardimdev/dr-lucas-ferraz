@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-title: var(--font-playfair);
+  --font-sans: var(--font-hanken);
+}
+
+@theme {
+  --color-porcelana: #f3f1ec;
+  --color-esmalte: #e7e3da;
+  --color-papel: #fbfaf7;
+  --color-grafite: #141414;
+  --color-grafite-2: #262523;
+  --color-pedra: #57534c;
+  --color-pedra-2: #8a857c;
+  --color-coral: #d4553e;
+  --color-coral-e: #a83a24;
+  --color-coral-claro: #f6ddd6;
+  --color-zap: #1b7f44;
+  --color-ok: #1f6b45;
+  --color-ok-claro: #dcefe3;
+  --color-alerta: #8a5a00;
+  --color-alerta-claro: #f6ead0;
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  background: var(--color-porcelana);
+  color: var(--color-grafite);
+}
+
+body {
+  background: var(--color-porcelana);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+@media (min-width: 768px) {
+  body { font-size: 18px; }
+}
+
+::selection { background: var(--color-coral-claro); color: var(--color-grafite); }
+
+:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 3px;
+}
+
+.font-title { letter-spacing: -0.015em; }
+
+/* Legenda em caixa alta espaçada, com um ponto coral (como o marcador do cartão de retorno) */
+.legenda { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+.legenda::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--color-coral); }
+
+/* Cartão de retorno: papel com picote à esquerda e linhas de preenchimento */
+.cartao {
+  position: relative;
+  background: var(--color-papel);
+  border: 1px solid rgb(20 20 20 / 0.16);
+  box-shadow: 0 1px 0 rgb(20 20 20 / 0.04), 0 18px 40px -24px rgb(20 20 20 / 0.35);
+}
+.cartao::before {
+  content: "";
+  position: absolute;
+  inset: 14px auto 14px -1px;
+  width: 9px;
+  background: radial-gradient(circle at 0 50%, var(--color-porcelana) 4px, transparent 4.5px) 0 0 / 9px 14px repeat-y;
+}
+.preencher { border-bottom: 1px dashed rgb(20 20 20 / 0.28); }
+
+/* Arcada do topo: desenha uma vez */
+.arcada path, .arcada rect { stroke-dasharray: 1; stroke-dashoffset: 1; animation: traco 2.4s var(--ease-suave) forwards; animation-delay: calc(var(--i, 0) * 60ms + 200ms); }
+@keyframes traco { to { stroke-dashoffset: 0; } }
+
+/* Entradas */
+.surge { animation: surge 0.9s var(--ease-suave) backwards; animation-delay: calc(var(--i, 0) * 90ms + 100ms); }
+@keyframes surge { from { opacity: 0; transform: translateY(18px); } }
+.desliza { animation: desliza 0.9s var(--ease-suave) backwards; animation-delay: calc(var(--i, 0) * 90ms + 100ms); }
+@keyframes desliza { from { transform: translateY(14px); } }
+
+/* Carimbo do cartão confirmado */
+.carimbo { animation: carimbo 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) backwards 0.25s; }
+@keyframes carimbo { from { opacity: 0; transform: rotate(-8deg) scale(1.8); } }
+
+/* Faixa de dias rolável sem barra feia */
+.rolagem { scrollbar-width: thin; scrollbar-color: rgb(20 20 20 / 0.25) transparent; }
+
+/* Respiro no fim da página para a barra fixa do celular */
+@media (max-width: 767px) {
+  .com-barra { padding-bottom: 76px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0ms !important; transition-duration: 0.01ms !important; }
+  .arcada path, .arcada rect { stroke-dashoffset: 0; }
+}
